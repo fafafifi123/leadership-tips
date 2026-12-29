@@ -370,13 +370,100 @@ Adam Grant (Wharton organizational psychologist) sorts people by how they handle
 
 ---
 
-## 11. Topics to keep studying / impart to the team
+## 11. Staying relevant as an engineering leader in the AI era (toward 2027)
+
+*A note on the horizon: nobody knows exactly what 2027 will look like. The guidance below is built on what is already true in 2026 and on habits that keep compounding whichever tools win. Treat the specifics as a starting point, and re-check them every six months.*
+
+### 11.1 Your value is moving up the stack
+- **Code is getting cheap; judgment is getting expensive.** When an agent can draft a feature in an afternoon, the scarce things are deciding *what* to build, spotting a wrong design early, verifying output, and owning the consequences. Spend your own time there.
+- **Stay hands-on enough to be credible.** Use the coding agents daily on real work, not demos. A leader who has never debugged an agent's output loses credibility in the first design review where it matters.
+- **Don't trust your feeling of speed. Measure it.** In a 2025 randomized trial, METR found experienced open-source developers took about 19% *longer* with AI tools, while believing they were faster. Judge delivery by outcomes, not vibes.
+
+### 11.2 Measure the right things
+- **Stop rewarding lines of code, PR count, or "% of code written by AI."** They are easy to game and say little about value.
+- **Use DORA metrics as the backbone** (deployment frequency, lead time for changes, change failure rate, time to restore) and add AI-era signals: review wait time, rework on AI-generated changes, escaped defects, and time to first meaningful feedback.
+- **Watch the new bottleneck.** When generation gets faster, human review becomes the constraint. If PRs queue for days, you have moved the bottleneck, not removed it.
+
+### 11.3 Build the paved road
+- **Give the team a golden path:** approved agents and models, shared repo-level instruction files (such as `AGENTS.md` or `CLAUDE.md`), sandboxed environments, and a common eval setup.
+- **Own the guardrails:** rules for what data may reach which model, secrets handling, licensing, and dependency checks. AI tools sometimes suggest packages that don't exist, and attackers can register those names, so verify every new dependency.
+- **Treat token spend like cloud spend.** Set a budget per team, choose the cheapest model that passes your evals, and review usage monthly.
+- **Define success before rollout.** For any AI feature or agent workflow, write the acceptance criteria and eval set first.
+
+### 11.4 Skills to build toward 2027
+- **Specification writing.** Clear, testable intent is the new leverage.
+- **Verification design.** Tests, evals, acceptance criteria, and review checklists that catch what the model misses.
+- **Systems and decomposition.** Breaking work into pieces that agents can do safely, with clean interfaces between them.
+- **Architecture and security literacy.** AI makes it easy to build the wrong thing very fast.
+- **Product and business fluency.** Translate AI capacity into customer outcomes, not just throughput.
+- **A learning cadence.** A protected two-hour block each week to try one new tool or paper, and a monthly "what changed" review with peers.
+
+### 11.5 Rethink org design and the talent pipeline
+- **Don't hollow out the bottom.** If you stop hiring juniors because AI can do junior tasks, you lose the people who become your senior engineers in 2029. Keep apprenticeship alive: pairing, code reading, supervised first changes.
+- **Smaller, stream-aligned teams with fewer handoffs** tend to benefit most from agents. Check whether your org chart still matches how work actually flows.
+- **Upgrade the career ladder.** Add criteria for AI leverage, verification quality, mentoring, and system design. Otherwise people will optimize for the old game.
+
+### 11.6 Protect your own sustainability
+- **Guard your deep-work time.** The leader's temptation is to fill every gap with "just checking the agent's output."
+- **Build a peer network of engineering leaders.** The playbook is being written right now, and it is written together.
+- **Keep the fundamentals sharp:** reading code, system design, and people management. Tools change; these don't.
+
+---
+
+## 12. Keeping the team motivated and high-performing in the AI era
+
+### 12.1 Address the fear head-on
+- **Name the change honestly.** Say what AI is changing about the team's work and what it isn't. Vague reassurance ("nothing will change") erodes trust faster than a clear plan does.
+- **Make your commitments explicit.** If you're investing in upskilling, say how and when. People stay motivated when they can see a path, not just a threat.
+- **Never use AI as a silent headcount lever.** If productivity gains quietly become a reason to cut people, the team stops sharing what works, and AI use goes underground.
+
+### 12.2 Make learning a team sport
+- **Run an AI demo hour every two weeks.** One person shows a real win and a real failure. The failures are the most valuable part.
+- **Keep a shared prompt and agent library** in the repo, and credit each author by name.
+- **Protect experiment time.** Around 10% of capacity for tooling improvements, with a short write-up afterward.
+- **Ask in 1:1s:** "Where did the AI tools help you this week? Where did they make things worse?" and "What do you want to learn next?"
+
+### 12.3 Redefine what "great" looks like
+- **Recognize judgment, verification, and mentoring** alongside throughput. The engineer who caught the subtle bug in an agent's PR created as much value as the one who shipped the most.
+- **Credit the people who build the paved road,** write the evals, and delete code. Removing complexity is high-leverage work that rarely gets recognized.
+- **Keep the ownership rule.** AI-written code is still the team's code, and the human who merges it owns it. This is Extreme Ownership (§13) applied to agents.
+
+### 12.4 Protect the team from the AI treadmill
+- **Expectations inflate quietly.** If AI makes someone 30% faster, leaders are tempted to raise the bar by 30% immediately. Agree on a sustainable pace and show the team what they get back: less toil, fewer late nights.
+- **Watch review load.** Reviewing AI output is cognitively heavy. Cap review queues, rotate reviewers, and count review as real work in planning.
+- **Guard against skill atrophy.** Periodically have people solve something without AI: a debugging session, a whiteboard design, a code walkthrough. Keep the craft alive.
+
+### 12.5 Keep high performers engaged
+- **Use Daniel Pink's three drivers:** autonomy (let people choose their tools and approaches), mastery (hard problems and stretch goals), and purpose (why the work matters to users).
+- **Give top performers the hardest AI problems:** evaluating a new agent workflow, designing a guardrail, or leading a migration. Lisa Su's "run towards the hardest problems" (§5) matters more now, not less.
+- **Treat retention as a market problem.** The people the market values most are the ones who could leave for AI-heavy roles. Make growth visible inside the team before they go looking outside.
+
+### 12.6 Warning signs to watch
+
+| Signal | What it might mean | First move |
+|---|---|---|
+| People stop mentioning AI use in standups | Fear or shame about using it | Run a no-blame retro on AI usage |
+| PRs get bigger and reviews get shallower | Rubber-stamping, review fatigue | Cap PR size, rotate reviewers |
+| Juniors stop asking questions | Leaning on the agent instead of learning | Pair sessions and "explain it back" reviews |
+| Velocity up, incidents up | Speed without verification | Tighten evals and review gates |
+| Senior engineers go quiet about the future | Feel threatened or disengaged | 1:1 on their role over the next 18 months |
+
+### 12.7 Quick tips and tricks
+- **Open every week with one question:** "What should the team learn or stop doing with AI this week?"
+- **Use the "explain it back" rule:** anyone who merges AI-written code must be able to explain it in review, without the tool open.
+- **Celebrate a deleted line of code** in the team channel, as publicly as a shipped feature.
+- **Put the team's AI wins in your skip-level updates.** This is visibility upward without self-promotion (§8.1).
+- **Ask for their opinion on tools and use it.** Let the team vote on which tools to adopt (§6.7). Adoption sticks when people chose it.
+
+---
+
+## 13. Topics to keep studying / impart to the team
 
 **For the leader:** situational leadership, radical candor (care personally, challenge directly), delegation as development, managing energy not just time.
 
 **For the team:** extreme ownership ("no one is coming — it's on us"), growth mindset, the 1% rule (small daily improvements compound), and speaking up smart (the 4A Sequence above).
 
-**Books:** *Leaders Eat Last* (Sinek) · *Radical Candor* (Scott) · *Extreme Ownership* (Willink) · *Smart, Not Loud* (Chen) · *How to Win Friends and Influence People* (Carnegie) · *Influence Without Authority* (Cohen & Bradley) · *The Power of a Positive No* (Ury) · *Give and Take* (Grant).
+**Books:** *Leaders Eat Last* (Sinek) · *Radical Candor* (Scott) · *Extreme Ownership* (Willink) · *Smart, Not Loud* (Chen) · *How to Win Friends and Influence People* (Carnegie) · *Influence Without Authority* (Cohen & Bradley) · *The Power of a Positive No* (Ury) · *Give and Take* (Grant) · *The Phoenix Project* (Kim, Behr, Spafford) · *Accelerate* (Forsgren, Humble, Kim) · *Team Topologies* (Skelton & Pais) · *Drive* (Pink).
 
 ---
 
@@ -435,3 +522,5 @@ Adam Grant (Wharton organizational psychologist) sorts people by how they handle
 - [Give and Take — Adam Grant (official book page)](https://adamgrant.net/book/give-and-take/)
 - [Are you a giver or a taker? — Adam Grant (TED)](https://www.ted.com/talks/adam_grant_are_you_a_giver_or_a_taker)
 - [In the Company of Givers and Takers — Adam Grant (Harvard Business Review)](https://hbr.org/2013/04/in-the-company-of-givers-and-takers)
+- [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity — METR](https://metr.org/)
+- [DORA — State of DevOps and AI-assisted software development research](https://dora.dev/)
